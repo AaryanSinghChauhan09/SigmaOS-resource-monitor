@@ -1,9 +1,9 @@
 [package]
-name = "SigmaOS-sigmaos-system-monitor"
+name = "SigmaOS-resource-monitor"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS sigmaos-system-monitor component"
+description = "SigmaOS resource-monitor component"
 
 [lib]
 name = "sigmaos_system_monitor"

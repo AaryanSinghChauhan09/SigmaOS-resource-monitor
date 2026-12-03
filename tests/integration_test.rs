@@ -1,4 +1,4 @@
-// Integration test for SigmaOS-sigmaos-system-monitor
+// Integration test for SigmaOS-system-monitor
 // Verifies the crate builds and links as a dependency.
 #![allow(unused_imports)]
 

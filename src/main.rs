@@ -1,4 +1,4 @@
-//! SigmaOS-sigmaos-system-monitor — htop/btop-style stats CLI.
+//! SigmaOS-system-monitor — htop/btop-style stats CLI.
 //!
 //! Usage:
 //!   sigmaos-system-monitor once          (single snapshot + delta)
@@ -34,7 +34,8 @@ fn main() {
         }
         "cpu" | "mem" | "load" | "disk" | "net" | "temp" | "battery" => {
             // two samples for cpu/net deltas
-            let s1 = m.collect(); let _ = m.ingest(s1);
+            let s1 = m.collect();
+            let _ = m.ingest(s1);
             sleep(Duration::from_millis(300));
             let snap = m.collect();
             let d = m.ingest(snap.clone());
@@ -42,12 +43,25 @@ fn main() {
                 "cpu" => println!("{}", m.cpu_line(&d)),
                 "mem" => println!("{}", m.mem_line(&snap)),
                 "load" => println!("{}", m.load_line(&snap)),
-                "disk" => for l in m.disk_lines(&snap) { println!("{l}"); },
-                "net" => for l in m.net_lines(&d) { println!("{l}"); },
+                "disk" => {
+                    for l in m.disk_lines(&snap) {
+                        println!("{l}");
+                    }
+                }
+                "net" => {
+                    for l in m.net_lines(&d) {
+                        println!("{l}");
+                    }
+                }
                 "temp" => println!("{}", m.temp_line(&snap)),
                 _ => println!("{}", m.battery_line(&snap)),
             }
         }
-        _ => { eprintln!("usage: sigmaos-system-monitor <once|watch|cpu|mem|load|disk|net|temp|battery>"); exit(2); }
+        _ => {
+            eprintln!(
+                "usage: sigmaos-system-monitor <once|watch|cpu|mem|load|disk|net|temp|battery>"
+            );
+            exit(2);
+        }
     }
 }

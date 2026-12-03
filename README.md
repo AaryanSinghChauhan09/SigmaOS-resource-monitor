@@ -1,4 +1,4 @@
-# SigmaOS-omarchy-system-monitor
+# SigmaOS-resource-monitor
 
 System monitor for SigmaOS SigmaOS-native component
 
