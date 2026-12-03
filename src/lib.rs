@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! SigmaOS-omarchy-system-monitor — htop/btop-style system stats.
+//! SigmaOS-sigmaos-system-monitor — htop/btop-style system stats.
 //!
 //! Collects CPU/memory/swap/load/uptime/disk/network/temperature/battery
 //! from /proc + /sys on Linux (best-effort, injectable for tests) and
@@ -54,14 +54,14 @@ pub struct StatsDelta {
     pub net_tx_bps: BTreeMap<String, f64>,
 }
 
-pub struct OmarchySystemMonitor {
+pub struct SigmaOSSystemMonitor {
     pub history: VecDeque<StatsDelta>,
     pub max_history: usize,
     prev: Option<ProcSnapshot>,
     prev_at: Option<std::time::Instant>,
 }
 
-impl OmarchySystemMonitor {
+impl SigmaOSSystemMonitor {
     pub fn new() -> Self {
         Self { history: VecDeque::new(), max_history: 120, prev: None, prev_at: None }
     }
@@ -214,7 +214,7 @@ impl OmarchySystemMonitor {
     }
 }
 
-impl Default for OmarchySystemMonitor {
+impl Default for SigmaOSSystemMonitor {
     fn default() -> Self { Self::new() }
 }
 
@@ -237,7 +237,7 @@ mod tests {
 
     #[test]
     fn cpu_delta_percent() {
-        let mut m = OmarchySystemMonitor::new();
+        let mut m = SigmaOSSystemMonitor::new();
         m.ingest(snap(100, 50, 1000, 8_000_000)); // first: no delta
         let d = m.ingest(snap(200, 120, 3000, 8_000_000)); // +100 total, +70 idle -> 30% busy
         assert!((d.cpu_pct - 30.0).abs() < 0.01, "cpu={} expected 30", d.cpu_pct);
@@ -245,7 +245,7 @@ mod tests {
 
     #[test]
     fn net_rate_bps() {
-        let mut m = OmarchySystemMonitor::new();
+        let mut m = SigmaOSSystemMonitor::new();
         m.ingest(snap(100, 50, 1000, 8_000_000));
         std::thread::sleep(std::time::Duration::from_millis(50));
         let d = m.ingest(snap(200, 120, 1100, 8_000_000)); // +100 bytes rx
@@ -255,7 +255,7 @@ mod tests {
 
     #[test]
     fn mem_and_load_lines() {
-        let m = OmarchySystemMonitor::new();
+        let m = SigmaOSSystemMonitor::new();
         let s = snap(100, 50, 1000, 8_000_000);
         let ml = m.mem_line(&s);
         assert!(ml.contains("mem:") && ml.contains("50.0%")); // 8M/16M used
@@ -265,7 +265,7 @@ mod tests {
 
     #[test]
     fn disk_temp_battery_lines() {
-        let m = OmarchySystemMonitor::new();
+        let m = SigmaOSSystemMonitor::new();
         let s = snap(100, 50, 0, 0);
         let dl = m.disk_lines(&s);
         assert!(dl[0].contains("/:") && dl[0].contains("50.0%"));
@@ -275,7 +275,7 @@ mod tests {
 
     #[test]
     fn status_block_and_history() {
-        let mut m = OmarchySystemMonitor::new();
+        let mut m = SigmaOSSystemMonitor::new();
         m.ingest(snap(100, 50, 0, 8_000_000));
         let d = m.ingest(snap(200, 120, 0, 8_000_000));
         let s = snap(200, 120, 0, 8_000_000);
@@ -286,7 +286,7 @@ mod tests {
 
     #[test]
     fn collect_real_proc() {
-        let m = OmarchySystemMonitor::new();
+        let m = SigmaOSSystemMonitor::new();
         let s = m.collect();
         assert!(s.mem.total_kb > 0, "meminfo should be read");
         assert!(s.uptime_secs > 0);

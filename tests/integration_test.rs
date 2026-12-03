@@ -1,8 +1,8 @@
-// Integration test for SigmaOS-omarchy-system-monitor
+// Integration test for SigmaOS-sigmaos-system-monitor
 // Verifies the crate builds and links as a dependency.
 #![allow(unused_imports)]
 
-use omarchy_system_monitor as _;
+use sigmaos_system_monitor as _;
 
 #[test]
 fn crate_links_and_runs() {

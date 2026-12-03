@@ -1,11 +1,11 @@
-//! SigmaOS-omarchy-system-monitor — htop/btop-style stats CLI.
+//! SigmaOS-sigmaos-system-monitor — htop/btop-style stats CLI.
 //!
 //! Usage:
-//!   omarchy-system-monitor once          (single snapshot + delta)
-//!   omarchy-system-monitor watch [secs]  (refresh loop, default 1s)
-//!   omarchy-system-monitor cpu|mem|load|disk|net|temp|battery
+//!   sigmaos-system-monitor once          (single snapshot + delta)
+//!   sigmaos-system-monitor watch [secs]  (refresh loop, default 1s)
+//!   sigmaos-system-monitor cpu|mem|load|disk|net|temp|battery
 
-use omarchy_system_monitor::OmarchySystemMonitor;
+use sigmaos_system_monitor::SigmaOSSystemMonitor;
 use std::process::exit;
 use std::thread::sleep;
 use std::time::Duration;
@@ -13,7 +13,7 @@ use std::time::Duration;
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let cmd = args.first().map(|s| s.as_str()).unwrap_or("once");
-    let mut m = OmarchySystemMonitor::new();
+    let mut m = SigmaOSSystemMonitor::new();
 
     match cmd {
         "once" => {
@@ -48,6 +48,6 @@ fn main() {
                 _ => println!("{}", m.battery_line(&snap)),
             }
         }
-        _ => { eprintln!("usage: omarchy-system-monitor <once|watch|cpu|mem|load|disk|net|temp|battery>"); exit(2); }
+        _ => { eprintln!("usage: sigmaos-system-monitor <once|watch|cpu|mem|load|disk|net|temp|battery>"); exit(2); }
     }
 }

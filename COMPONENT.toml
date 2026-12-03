@@ -1,5 +1,5 @@
 [component]
-name = "SigmaOS-omarchy-system-monitor"
+name = "SigmaOS-sigmaos-system-monitor"
 tier = 2
 stability = "beta"
 language = "rust"
