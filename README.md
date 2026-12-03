@@ -1,6 +1,6 @@
 # SigmaOS-omarchy-system-monitor
 
-System monitor for SigmaOS inspired by Omarchy Linux
+System monitor for SigmaOS SigmaOS-native component
 
 - **Category:** Utilities
 - **Engine:** monitor
