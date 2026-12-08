@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-system-monitor — htop/btop-style stats CLI.
 //!
 //! Usage:
