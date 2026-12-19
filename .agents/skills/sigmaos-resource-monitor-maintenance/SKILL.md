@@ -1,6 +1,6 @@
 ---
 name: sigmaos-resource-monitor-maintenance
-description: Maintain SigmaOS-resource-monitor (system): System resource monitor
+description: "Maintain SigmaOS-resource-monitor (system): System resource monitor"
 ---
 
 # SigmaOS-resource-monitor Maintenance & Parity Skill
