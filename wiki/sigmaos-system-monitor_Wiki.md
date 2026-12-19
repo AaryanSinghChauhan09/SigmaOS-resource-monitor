@@ -1,50 +1,33 @@
-# SigmaOS-SigmaOS-resource-monitor Component Wiki
+# SigmaOS-resource-monitor Component Wiki
 
-## Overview
-SigmaOS-SigmaOS-resource-monitor provides System resource monitor for the SigmaOS operating system. It demonstrates the subsystem and integration within the SigmaOS ecosystem, following the principles of clear abstraction and deterministic initialization.
+System resource monitor
 
-## Principles
-- Single Responsibility
-- SigmaOS-resource-monitor Abstraction
-- Fail-Fast on SigmaOS-resource-monitor Initialization Errors
-- Deterministic SigmaOS-resource-monitor Setup
-- Clear Abstraction Over SigmaOS-resource-monitor APIs
-- Composition over Inheritance for SigmaOS-resource-monitor extensions
+## Component contract
 
-## Architecture
-SigmaOS-SigmaOS-resource-monitor follows a SigmaOS-resource-monitor pattern:
-- **SigmaOS-resource-monitor Core**: Provides SigmaOS-resource-monitor support, SigmaOS-resource-monitor management, and SigmaOS-resource-monitor tracking
-- **Management**: Supports SigmaOS-resource-monitor management, SigmaOS-resource-monitor configuration, and SigmaOS-resource-monitor lifecycle
-- **Tracking**: Supports SigmaOS-resource-monitor status, SigmaOS-resource-monitor tracking, and SigmaOS-resource-monitor lifecycle
-- **Error Handling**: Fail-fast on invalid SigmaOS-resource-monitor configurations or unsupported SigmaOS-resource-monitor types
+- **Provides:** component
+- **Depends on:** SigmaOS-system
+- **Maturity:** Implemented
+- **Language:** rust
 
-## API
-The component provides the following public APIs:
--  - Manage a SigmaOS-resource-monitor by given configuration
--  - Register a SigmaOS-resource-monitor by given name
--  - Get SigmaOS-resource-monitor status and SigmaOS-resource-monitor availability
--  - Track SigmaOS-resource-monitor management and SigmaOS-resource-monitor tracking
-- Error types for SigmaOS-resource-monitor failure scenarios or unsupported SigmaOS-resource-monitor types
+## Engineering principles
 
-## Test Structure (Arrange-Act-ASSERT)
-All tests follow the AAA pattern:
-1. **Arrange**: Set up test environment with specific SigmaOS-resource-monitor configuration
-2. **Act**: Execute the code under test (SigmaOS-resource-monitor init, SigmaOS-resource-monitor management)
-3. **Assert**: Verify the expected SigmaOS-resource-monitor results
+SigmaOS components follow fleet-wide rules: single responsibility,
+fail-fast errors, secure defaults, SOLID/GRASP, DRY/KISS/YAGNI,
+AAA + FIRST testing, SigmaOS identity only, GPL-3.0-or-later, and
+`#![forbid(unsafe_code)]` outside kernel/driver modules.
 
-Example:
+## Development & verification
 
+- Run the build/test/lint gates documented in `AGENTS.md` and `README.md`
+  before committing (e.g. `cargo build`, `cargo test`,
+  `cargo clippy -- -D warnings`, `cargo fmt --check` for Rust crates).
+- Agents must read `.agents/skills/sigmaos-resource-monitor-maintenance/SKILL.md` before changing code, tests, manifests, or docs.
 
-## Development
-- Follows Rust best practices with 
-- SigmaOS-resource-monitor initialization is best-effort; gracefully degrades on unsupported configurations
-- Comprehensive error types for all SigmaOS-resource-monitor failure scenarios
-- Unit tests provided for SigmaOS-resource-monitor management and configuration
-- Integration tests for full SigmaOS-resource-monitor system with actual SigmaOS-resource-monitor integration
+## See Also
 
-## TODO
-- Add support for additional SigmaOS-resource-monitor types
-- Expand SigmaOS-resource-monitor capabilities (SigmaOS-resource-monitor features, SigmaOS-resource-monitor configurations, SigmaOS-resource-monitor tracking)
-- Add lifecycle features (SigmaOS-resource-monitor tracking, SigmaOS-resource-monitor lifecycle, SigmaOS-resource-monitor propagation)
-- Create integration tests with actual SigmaOS-resource-monitor systems and SigmaOS-resource-monitor integration
-- Implement SigmaOS-resource-monitor persistence and SigmaOS-resource-monitor state management
+- [Home](Home.md)
+- [SigmaOS connector](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet registry and hub
+
+---
+
+*This page summarizes registry metadata; implementation status is established from the component repository's source, CI, and release evidence.*
