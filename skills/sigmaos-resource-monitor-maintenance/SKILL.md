@@ -19,18 +19,18 @@ Use this skill whenever modifying `SigmaOS-resource-monitor` code, tests, manife
 | **Category** | Utilities |
 | **Language** | rust |
 | **License** | GPL-3.0-or-later |
-| **Tier** | Not recorded |
+| **Tier** | Tier 2 |
 | **Provides** | "component" |
 | **Depends on** | "SigmaOS-system" |
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Implemented — see STATUS.md
+- **Maturity:** Implemented
+- **Test Evidence:** cargo test --offline: 6 lib + 1 integration pass; htop/btop-style monitor (real /proc+/sys collect: cpu/mem/swap/load/uptime/disk/net-rates/temp/battery, delta engine, history) + working CLI
+- **Next Milestone:** GPU stats (nvidia-smi/amdgpu) + process list
+- **CI Workflows:** ci.yml, component-ci.yml, test.yml
+- **Git State:** `main` @ ef582d6; uncommitted changes present
 
 ## 3. Rules & Guidelines
 
