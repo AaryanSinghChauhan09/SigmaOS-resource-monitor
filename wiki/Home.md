@@ -4,7 +4,7 @@ System resource monitor
 
 ## Overview
 
-`SigmaOS-resource-monitor` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-resource-monitor` — System resource monitor. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
