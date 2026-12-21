@@ -61,3 +61,16 @@ Architectural and reliability patterns inspired by mature open-source components
 1. Support rootless OCI/QEMU isolation, cgroups v2 quotas, and idempotent state reconciliation (Podman/Kubernetes pattern).
 2. Emit OpenTelemetry-compatible structured traces and bounded-cardinality metrics.
 3. Add lifecycle tear-down, quota-breach, and telemetry serialization tests in CI.
+
+<!-- sigmaos-whats-next:begin -->
+
+## What's next
+
+- **Declared maturity:** `Implemented`
+- **Next milestone:** GPU stats (nvidia-smi/amdgpu) + process list
+- **Test evidence:** cargo test --offline: 6 lib + 1 integration pass; htop/btop-style monitor (real /proc+/sys collect: cpu/mem/swap/load/uptime/disk/net-rates/temp/battery, delta engine, history) + working CLI
+- Declared next milestone: GPU stats (nvidia-smi/amdgpu) + process list
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
+<!-- sigmaos-whats-next:end -->
