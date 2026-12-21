@@ -21,6 +21,20 @@ GPU stats (nvidia-smi/amdgpu) + process list
 
 cargo test --offline: 6 lib + 1 integration pass; htop/btop-style monitor (real /proc+/sys collect: cpu/mem/swap/load/uptime/disk/net-rates/temp/battery, delta engine, history) + working CLI
 
+## Quick start
+
+```sh
+cargo build --release
+cargo run --release -- --help
+# or install: cargo install --path .
+```
+
+## What's next
+
+- Declared next milestone: GPU stats (nvidia-smi/amdgpu) + process list
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
 ## Build & Test
 
 ```sh
