@@ -7,12 +7,12 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-resource-monitor
-- **Description:** System resource monitor
+- **Description:** htop/btop-style system resource monitor — CPU, memory, swap, load, uptime, disk, network, temperature, and battery stats collected from /proc and /sys
 - **Implementation:** Rust — 3 source file(s), ~613 LOC + 1 shell script(s), ~78 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 3
 - **Last commit:** fix: define root before repo_of so check resolves deps under set -u (2026-12-22)
-- **Working tree:** clean
+- **Working tree:** 6 uncommitted change(s)
 
 ## Connection status
 

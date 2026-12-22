@@ -1,6 +1,6 @@
 # SigmaOS-resource-monitor
 
-- **Description:** System resource monitor
+- **Description:** htop/btop-style system resource monitor — CPU, memory, swap, load, uptime, disk, network, temperature, and battery stats collected from /proc and /sys
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~603 non-empty LOC
 - **Tests:** `tests/` present

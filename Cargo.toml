@@ -3,7 +3,7 @@ name = "SigmaOS-resource-monitor"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "System resource monitor"
+description = "htop/btop-style system resource monitor — CPU, memory, swap, load, uptime, disk, network, temperature, and battery stats collected from /proc and /sys"
 
 [lib]
 name = "sigmaos_system_monitor"

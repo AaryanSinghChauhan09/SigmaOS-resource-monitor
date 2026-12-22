@@ -1,6 +1,6 @@
 # SigmaOS-resource-monitor Component Wiki
 
-System resource monitor
+htop/btop-style system resource monitor — CPU, memory, swap, load, uptime, disk, network, temperature, and battery stats collected from /proc and /sys
 
 ## Component contract
 

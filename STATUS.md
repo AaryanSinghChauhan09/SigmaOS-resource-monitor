@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** System resource monitor
+- **Description:** htop/btop-style system resource monitor — CPU, memory, swap, load, uptime, disk, network, temperature, and battery stats collected from /proc and /sys
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-resource-monitor` · Version `0.1.0` · Kind `resource_monitor` · Category `Utilities`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No

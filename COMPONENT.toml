@@ -3,7 +3,7 @@ name = "SigmaOS-resource-monitor"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "System resource monitor"
+description = "htop/btop-style system resource monitor — CPU, memory, swap, load, uptime, disk, network, temperature, and battery stats collected from /proc and /sys"
 upstream = []
 
 [contract]
