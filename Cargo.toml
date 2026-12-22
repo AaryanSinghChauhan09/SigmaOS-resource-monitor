@@ -3,7 +3,7 @@ name = "SigmaOS-resource-monitor"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS resource-monitor component"
+description = "System resource monitor"
 
 [lib]
 name = "sigmaos_system_monitor"
