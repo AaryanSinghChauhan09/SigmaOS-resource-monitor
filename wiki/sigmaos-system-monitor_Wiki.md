@@ -4,7 +4,7 @@ System resource monitor
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-resource-monitor`
 - **Depends on:** SigmaOS-system
 - **Maturity:** Implemented
 - **Language:** rust
