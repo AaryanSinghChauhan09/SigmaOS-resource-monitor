@@ -4,6 +4,7 @@ tier = 2
 stability = "beta"
 language = "rust"
 description = "htop/btop-style system resource monitor — CPU, memory, swap, load, uptime, disk, network, temperature, and battery stats collected from /proc and /sys"
+license = "GPL-3.0-or-later"
 upstream = []
 
 [contract]
